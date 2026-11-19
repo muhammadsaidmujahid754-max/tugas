@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas09_JS</title>
+</head>
+<body>
+    <h1>Buku dengan harga di atas Rp20.000</h1>
+    <ul id="hasil"></ul>
+    <script>
+        const buku = [
+        { judul: "Laskar Pelangi", harga: 15500 },
+        { judul: "Bumi Manusia", harga: 25000 },
+        { judul: "Filosofi Teras", harga: 35000 },
+        { judul: "Negeri 5 Menara", harga: 22000 },
+        { judul: "Negaraku", harga: 11000},
+        ];
+
+        const bukuMahal = buku.filter(item => item.harga > 20000);
+        console.log(bukuMahal);
+        const hasil = document.getElementById("hasil");
+        bukuMahal.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = `${item.judul} - Rp${item.harga}`;
+            hasil.appendChild(li);
+        });
+    </script>
+</body>
+</html>
